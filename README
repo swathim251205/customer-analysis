@@ -1,0 +1,119 @@
+# 🧩 Customer Analysis with PostgreSQL & Python
+
+This project demonstrates an **end-to-end customer data analysis pipeline** using **Python, Pandas, and PostgreSQL** — a practical mini-BI system for analyzing customer behavior, loyalty, and purchase trends.
+
+---
+
+## 🚀 Project Overview
+
+This project performs:
+
+* Data loading from CSV using **pandas**
+* Data cleaning and transformation in Python
+* Uploading structured data into **PostgreSQL**
+* Running **SQL queries** for business insights
+* Visualizing results inside **pgAdmin Dashboard**
+
+---
+
+## 🗂️ Dataset Structure
+
+Table: `customers`
+
+| Column               | Type  | Description                |
+| -------------------- | ----- | -------------------------- |
+| customer_id          | INT   | Unique customer identifier |
+| first_name           | TEXT  | First name                 |
+| last_name            | TEXT  | Last name                  |
+| age                  | INT   | Customer age               |
+| city                 | TEXT  | City name                  |
+| country              | TEXT  | Country name               |
+| signup_date          | DATE  | Date of signup             |
+| last_purchase_amount | FLOAT | Most recent purchase       |
+| loyalty_points       | INT   | Total loyalty points       |
+
+---
+
+## 📊 Example Queries
+
+### 1️⃣ Top 5 Spending Regions
+
+```sql
+SELECT 
+    country, 
+    ROUND(AVG(last_purchase_amount)::numeric, 2) AS avg_purchase
+FROM customers
+GROUP BY country
+ORDER BY avg_purchase DESC
+LIMIT 5;
+```
+
+### 2️⃣ Loyalty Distribution
+
+```sql
+SELECT 
+    CASE 
+        WHEN loyalty_points < 100 THEN 'Low'
+        WHEN loyalty_points BETWEEN 100 AND 500 THEN 'Medium'
+        ELSE 'High'
+    END AS loyalty_segment,
+    COUNT(*) AS customer_count
+FROM customers
+GROUP BY loyalty_segment;
+```
+
+### 3️⃣ Average Age by Country
+
+```sql
+SELECT country, ROUND(AVG(age)::numeric, 1) AS avg_age
+FROM customers
+GROUP BY country;
+```
+
+---
+
+## 🐍 Python Setup
+
+### Prerequisites
+
+Install dependencies:
+
+```bash
+pip install pandas matplotlib sqlalchemy psycopg2-binary
+```
+
+### Run Analysis Script
+
+```bash
+python analysis.py
+```
+
+This will:
+
+1. Load the CSV data
+2. Upload it into PostgreSQL
+3. Generate and save summary charts
+
+---
+
+## 📈 pgAdmin Dashboard Layout
+
+You can visualize:
+
+* **Active vs Inactive Customers (Bar Chart)**
+* **Top 5 Spending Regions (Bar Chart)**
+* **Loyalty Segment Distribution (Pie Chart)**
+
+All visuals can be added via **pgAdmin → Dashboards → Charts**.
+
+---
+
+## 🌐 Connect with Me
+
+👩‍💻 **Swathi Mulkundkar**
+📎 [LinkedIn Profile](https://www.linkedin.com/in/swathimulkundkar/)
+💻 [GitHub Portfolio](https://github.com/swathim251205)
+
+---
+
+⭐ *If you like this project, don’t forget to star the repo on GitHub!*
