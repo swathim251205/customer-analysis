@@ -1,0 +1,14 @@
+from sqlalchemy import create_engine
+import pandas as pd
+
+# Load CSV
+df = pd.read_csv("sample_customers.csv")
+
+# Create PostgreSQL engine
+# Replace 'postgres', 'mypassword', and 'customer_db' with your credentials
+engine = create_engine('postgresql+psycopg2://postgres:mulk%400506@localhost:5432/customer_db')
+
+# Upload CSV to PostgreSQL
+df.to_sql('customers', engine, index=False, if_exists='replace')
+
+print("CSV uploaded successfully!")

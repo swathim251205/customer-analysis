@@ -1,0 +1,11 @@
+customer_id,first_name,last_name,age,city,country,signup_date,last_purchase_amount,loyalty_points,is_active,tenure_days
+1,Alice,Smith,34,London,UK,2024-11-02,120.5,240,True,355
+2,Bob,Jones,45,Manchester,UK,2023-07-15,0.0,40,False,831
+3,Carla,Patel,29,Bristol,UK,2025-02-20,58.99,120,True,245
+4,Daniel,Kim,52,Leeds,UK,2022-12-01,300.0,600,True,1057
+5,Elena,Garcia,38,Glasgow,UK,2024-05-10,15.0,30,True,531
+6,Farid,Ali,23,London,UK,2025-08-01,0.0,5,False,83
+7,Grace,Li,31,Edinburgh,UK,2023-03-22,75.0,150,True,946
+8,Hassan,Omar,40,Birmingham,UK,2024-09-30,200.0,400,True,388
+9,Isha,Rao,27,Leicester,UK,2025-01-05,12.49,20,True,291
+10,Jack,Brown,60,Newcastle,UK,2021-06-18,500.0,1000,True,1588
